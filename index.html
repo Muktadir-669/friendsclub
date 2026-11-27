@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/x-icon" href="https://cdn-icons-png.flaticon.com/512/1099/1099672.png">
-  <title>Friends Club</title>
+  <meta name="description" content="Friends Club - Passion, teamwork and football updates, members, events and gallery.">
+  <link rel="icon" type="image/png" href="Club-Logo.png">
+  <title>Friends Club | Football Community</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -12,7 +13,60 @@
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
     body {
       font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
     }
+
+    section { scroll-margin-top: 180px; }
+    @media (min-width: 768px) { section { scroll-margin-top: 120px; } }
+    .border-3 { border-width: 3px; }
+    .group > .absolute { pointer-events: none; }
+    [data-lightbox] { scroll-margin-top: 180px; }
+    body.light-theme {
+      background-color: #f1f5f9 !important;
+      color: #0f172a !important;
+    }
+    body.light-theme header,
+    body.light-theme footer,
+    body.light-theme .bg-slate-900 {
+      background-color: #fff !important;
+    }
+    body.light-theme main,
+    body.light-theme .bg-slate-800 {
+      background-color: rgba(226, 232, 240, 0.94) !important;
+    }
+    body.light-theme .bg-slate-950 { background-color: #e2e8f0 !important; }
+    body.light-theme input,
+    body.light-theme textarea {
+      background-color: #f8fafc !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    body.light-theme .text-slate-100,
+    body.light-theme .text-slate-200,
+    body.light-theme .text-slate-300,
+    body.light-theme .text-slate-400,
+    body.light-theme #members .text-white,
+    body.light-theme #player-spotlight .text-white,
+    body.light-theme #fixtures .text-white {
+      color: #1e293b !important;
+    }
+    body.light-theme .text-orange-200,
+    body.light-theme .text-orange-300,
+    body.light-theme .text-orange-400 {
+      color: #c2410c !important;
+    }
+    body.light-theme .text-yellow-300 { color: #a16207 !important; }
+    body.light-theme .text-green-300 { color: #15803d !important; }
+    body.light-theme .border-slate-700 { border-color: #cbd5e1 !important; }
+    body.light-theme #about {
+      background: linear-gradient(120deg, #e2e8f0, #cbd5e1, #e2e8f0);
+      background-size: 200% 200%;
+    }
+    body.light-theme .bg-green-500,
+    body.light-theme .bg-green-500 .text-white { color: #fff !important; }
+    body.light-theme dialog { background-color: #fff; }
+    body.light-theme dialog .text-white { color: #0f172a !important; }
+    dialog::backdrop { background: rgba(2, 6, 23, 0.85); }
 
     /* Keyframes for background animation */
     @keyframes gradientAnimation {
@@ -43,39 +97,491 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #f97316;
     }
+
+    :is(
+      [aria-label="Club facts"] .grid > div,
+      #vision-mission .grid > div,
+      #player-spotlight > div,
+      #events-news .grid > div,
+      #fixtures .grid > div,
+      #fixtures > div.overflow-x-auto,
+      #fixtures > div:last-child,
+      #gallery .group,
+      #sponsors > div,
+      #members .grid > div,
+      #join form,
+      #contact > div
+    ) {
+      position: relative;
+      isolation: isolate;
+      border-color: rgba(148, 163, 184, 0.3) !important;
+      background: linear-gradient(145deg, #0b1220 0%, #111c2f 58%, #172338 100%) !important;
+      box-shadow: 0 14px 34px rgba(2, 6, 23, 0.35), inset 0 1px rgba(255, 255, 255, 0.035) !important;
+      transition: translate 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+    }
+
+    :is(
+      [aria-label="Club facts"] .grid > div,
+      #vision-mission .grid > div,
+      #player-spotlight > div,
+      #events-news .grid > div,
+      #fixtures .grid > div,
+      #fixtures > div.overflow-x-auto,
+      #fixtures > div:last-child,
+      #gallery .group,
+      #sponsors > div,
+      #members .grid > div,
+      #join form,
+      #contact > div
+    )::before {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      left: 1.5rem;
+      right: 1.5rem;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, #fb923c 28%, #22d3ee 72%, transparent);
+      filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.45));
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    :is(
+      [aria-label="Club facts"] .grid > div,
+      #vision-mission .grid > div,
+      #player-spotlight > div,
+      #events-news .grid > div,
+      #fixtures .grid > div,
+      #fixtures > div.overflow-x-auto,
+      #fixtures > div:last-child,
+      #gallery .group,
+      #sponsors > div,
+      #members .grid > div,
+      #join form,
+      #contact > div
+    )::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      right: 0;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.16), transparent 68%);
+      pointer-events: none;
+    }
+
+    :is(
+      [aria-label="Club facts"] .grid > div,
+      #vision-mission .grid > div,
+      #player-spotlight > div,
+      #events-news .grid > div,
+      #fixtures .grid > div,
+      #fixtures > div.overflow-x-auto,
+      #fixtures > div:last-child,
+      #gallery .group,
+      #sponsors > div,
+      #members .grid > div,
+      #join form,
+      #contact > div
+    ):hover {
+      translate: 0 -5px;
+      border-color: rgba(251, 146, 60, 0.72) !important;
+      box-shadow: 0 20px 42px rgba(2, 6, 23, 0.48), 0 0 22px rgba(249, 115, 22, 0.12) !important;
+    }
+
+    [aria-label="Club facts"] .grid > div:nth-child(2)::after,
+    #events-news .grid > div:nth-child(2)::after,
+    #fixtures .grid > div:nth-child(2)::after {
+      background: radial-gradient(circle, rgba(251, 146, 60, 0.18), transparent 68%);
+    }
+
+    #members .grid > div img {
+      box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.9), 0 0 20px rgba(249, 115, 22, 0.24);
+      transition: box-shadow 220ms ease, filter 220ms ease;
+      filter: saturate(0.88);
+    }
+
+    #members .grid > div:hover img {
+      box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.9), 0 0 26px rgba(34, 211, 238, 0.42);
+      filter: saturate(1.12);
+    }
+
+    #events-news .grid > div h3 {
+      border-left: 2px solid #fb923c;
+      padding-left: 0.75rem;
+    }
+
+    body.light-theme :is(
+      [aria-label="Club facts"] .grid > div,
+      #vision-mission .grid > div,
+      #player-spotlight > div,
+      #events-news .grid > div,
+      #fixtures .grid > div,
+      #fixtures > div.overflow-x-auto,
+      #fixtures > div:last-child,
+      #gallery .group,
+      #sponsors > div,
+      #members .grid > div,
+      #join form,
+      #contact > div
+    ) {
+      background: linear-gradient(145deg, #fff 0%, #f8fafc 58%, #eaf1f8 100%) !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1), inset 0 1px #fff !important;
+    }
+
+    body.light-theme :is(
+      [aria-label="Club facts"] .grid > div,
+      #vision-mission .grid > div,
+      #player-spotlight > div,
+      #events-news .grid > div,
+      #fixtures .grid > div,
+      #fixtures > div.overflow-x-auto,
+      #fixtures > div:last-child,
+      #gallery .group,
+      #sponsors > div,
+      #members .grid > div,
+      #join form,
+      #contact > div
+    ):hover {
+      border-color: rgba(194, 65, 12, 0.68) !important;
+      box-shadow: 0 18px 34px rgba(15, 23, 42, 0.16), 0 0 18px rgba(249, 115, 22, 0.14) !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :is(
+        [aria-label="Club facts"] .grid > div,
+        #vision-mission .grid > div,
+        #player-spotlight > div,
+        #events-news .grid > div,
+        #fixtures .grid > div,
+        #fixtures > div.overflow-x-auto,
+        #fixtures > div:last-child,
+        #gallery .group,
+        #sponsors > div,
+        #members .grid > div,
+        #join form,
+        #contact > div
+      ) {
+        transition: none;
+      }
+
+      :is(
+        [aria-label="Club facts"] .grid > div,
+        #vision-mission .grid > div,
+        #player-spotlight > div,
+        #events-news .grid > div,
+        #fixtures .grid > div,
+        #fixtures > div.overflow-x-auto,
+        #fixtures > div:last-child,
+        #gallery .group,
+        #sponsors > div,
+        #members .grid > div,
+        #join form,
+        #contact > div
+      ):hover {
+        translate: none;
+      }
+    }
+
+    body {
+      background-image:
+        radial-gradient(ellipse at 12% 8%, rgba(249, 115, 22, 0.1), transparent 34rem),
+        radial-gradient(ellipse at 88% 38%, rgba(34, 211, 238, 0.07), transparent 38rem);
+      background-attachment: fixed;
+    }
+
+    body.light-theme {
+      background-image:
+        radial-gradient(ellipse at 12% 8%, rgba(249, 115, 22, 0.08), transparent 34rem),
+        radial-gradient(ellipse at 88% 38%, rgba(14, 116, 144, 0.06), transparent 38rem);
+    }
+
+    #about {
+      isolation: isolate;
+    }
+
+    #about::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+        radial-gradient(ellipse at center, rgba(249, 115, 22, 0.16), transparent 58%);
+      background-size: 46px 46px, 46px 46px, 100% 100%;
+      mask-image: radial-gradient(ellipse at center, #000 10%, transparent 82%);
+      animation: gridDrift 36s linear infinite;
+      pointer-events: none;
+    }
+
+    #about .hero-content {
+      position: relative;
+      z-index: 10;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.74), rgba(15, 23, 42, 0.3));
+      box-shadow: 0 24px 80px rgba(2, 6, 23, 0.35), inset 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    .hero-logo-orbit {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 13rem;
+      height: 13rem;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-logo-orbit::before {
+      content: "";
+      position: absolute;
+      inset: -0.8rem;
+      border: 1px dashed rgba(34, 211, 238, 0.55);
+      border-radius: 50%;
+      box-shadow: 0 0 24px rgba(34, 211, 238, 0.12), inset 0 0 20px rgba(249, 115, 22, 0.08);
+      animation: orbitSpin 32s linear infinite;
+    }
+
+    .hero-logo-orbit::after {
+      content: "";
+      position: absolute;
+      top: -0.95rem;
+      left: 50%;
+      width: 0.7rem;
+      height: 0.7rem;
+      border: 2px solid #0f172a;
+      border-radius: 50%;
+      background: #fb923c;
+      box-shadow: 0 0 14px rgba(251, 146, 60, 0.9);
+    }
+
+    .hero-kicker {
+      display: table;
+      margin: 0 auto 1rem;
+      padding: 0.45rem 0.9rem;
+      border: 1px solid rgba(34, 211, 238, 0.32);
+      border-radius: 999px;
+      background: rgba(8, 145, 178, 0.1);
+      color: #a5f3fc;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    main {
+      box-shadow: 0 30px 90px rgba(2, 6, 23, 0.34), 0 0 1px rgba(34, 211, 238, 0.28);
+    }
+
+    main section > h2::after {
+      content: "";
+      display: block;
+      width: 5rem;
+      height: 2px;
+      margin: 1rem auto 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #fb923c, #22d3ee);
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.38);
+    }
+
+    #fixtures .grid > div span {
+      display: inline-flex;
+      padding: 0.4rem 0.8rem;
+      border: 1px solid rgba(34, 211, 238, 0.34);
+      border-radius: 999px;
+      background: rgba(8, 145, 178, 0.12);
+      color: #a5f3fc;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    #events-news .grid > div > p:first-of-type {
+      display: table;
+      padding: 0.35rem 0.65rem;
+      border: 1px solid rgba(251, 146, 60, 0.28);
+      border-radius: 0.5rem;
+      background: rgba(249, 115, 22, 0.08);
+      font-variant-numeric: tabular-nums;
+    }
+
+    #members .grid > div .text-orange-300,
+    #player-spotlight > div .text-orange-300 {
+      width: fit-content;
+      padding: 0.35rem 0.75rem;
+      border: 1px solid rgba(251, 146, 60, 0.3);
+      border-radius: 999px;
+      background: rgba(249, 115, 22, 0.09);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    body.light-theme .hero-kicker,
+    body.light-theme #fixtures .grid > div span {
+      color: #155e75;
+      background: rgba(34, 211, 238, 0.12);
+    }
+
+    body.light-theme #about .hero-content {
+      border-color: rgba(100, 116, 139, 0.24);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(248, 250, 252, 0.54));
+      box-shadow: 0 24px 70px rgba(15, 23, 42, 0.14), inset 0 1px #fff;
+    }
+
+    body.light-theme .hero-logo-orbit::after {
+      border-color: #f8fafc;
+    }
+
+    #page-progress {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 60;
+      height: 3px;
+      transform: scaleX(0);
+      transform-origin: left center;
+      background: linear-gradient(90deg, #f97316, #22d3ee);
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.72);
+      pointer-events: none;
+    }
+
+    #member-filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      align-items: end;
+      gap: 1rem;
+      margin: 0 auto 2rem;
+      padding: 1.25rem;
+      border: 1px solid rgba(34, 211, 238, 0.24);
+      border-radius: 1rem;
+      background: linear-gradient(135deg, rgba(8, 145, 178, 0.08), rgba(15, 23, 42, 0.82) 52%, rgba(249, 115, 22, 0.07));
+      box-shadow: inset 0 1px rgba(255, 255, 255, 0.04), 0 12px 30px rgba(2, 6, 23, 0.18);
+    }
+
+    #member-search,
+    #position-filter {
+      width: 100%;
+      min-height: 3rem;
+      border: 1px solid rgba(148, 163, 184, 0.38);
+      border-radius: 0.7rem;
+      background: rgba(15, 23, 42, 0.88);
+      color: #f8fafc;
+      padding: 0.7rem 0.9rem;
+      outline: none;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    #member-search:focus,
+    #position-filter:focus {
+      border-color: #22d3ee;
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.16);
+    }
+
+    #member-search::placeholder { color: #94a3b8; }
+    #member-result-count { color: #67e8f9; font-size: 0.9rem; }
+    #member-empty { color: #cbd5e1; }
+
+    body.light-theme #member-filters {
+      border-color: rgba(14, 116, 144, 0.24);
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.1), rgba(255, 255, 255, 0.94) 52%, rgba(249, 115, 22, 0.08));
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    body.light-theme #member-search,
+    body.light-theme #position-filter {
+      border-color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.92);
+      color: #0f172a;
+    }
+
+    body.light-theme #member-search::placeholder,
+    body.light-theme #member-empty { color: #475569; }
+    body.light-theme #member-result-count { color: #0e7490; }
+
+    @keyframes gridDrift {
+      to { background-position: 46px 46px, 46px 46px, center; }
+    }
+
+    @keyframes orbitSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #about::before,
+      .hero-logo-orbit::before {
+        animation: none;
+      }
+    }
   </style>
 </head>
 <body class="bg-slate-900 text-slate-100 min-h-screen antialiased">
 
+  <div id="page-progress" role="progressbar" aria-label="Page reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
   <!-- Header Section - Fully Professional -->
-  <header class="fixed top-0 left-0 right-0 z-50 bg-slate-900 bg-opacity-95 py-4 md:py-5 shadow-2xl border-b border-orange-500 backdrop-blur-sm">
-    <div class="container mx-auto flex flex-col md:flex-row justify-between items-center px-6 md:px-8">
-      <div class="text-center md:text-left mb-3 md:mb-0">
+  <header class="fixed top-0 left-0 right-0 z-50 bg-slate-900 bg-opacity-95 py-3 md:py-4 shadow-2xl border-b border-orange-500 backdrop-blur-sm">
+    <div class="container mx-auto flex flex-wrap justify-between items-center px-4 md:px-8">
+      <div class="text-center md:text-left">
         <h1 class="text-4xl lg:text-5xl font-extrabold tracking-tight text-orange-400 drop-shadow-lg">Friends Club</h1>
-        <p class="text-base md:text-lg text-slate-400 mt-1">Passion | Teamwork | Victory</p>
+        <p class="text-sm md:text-lg text-slate-400 mt-1" data-en="Passion | Teamwork | Victory" data-bn="আবেগ | দলগত কাজ | বিজয়">Passion | Teamwork | Victory</p>
+      </div>
+      <button id="menu-button" type="button" aria-expanded="false" aria-controls="main-nav" class="md:hidden text-orange-400 border border-orange-400 rounded-lg px-3 py-2 text-2xl" aria-label="Open menu">
+        &#9776;
+      </button>
+      <div class="flex items-center gap-2 md:ml-auto md:mr-3">
+        <button id="language-toggle" type="button" class="text-sm font-bold text-orange-300 border border-orange-400 rounded-lg px-3 py-2 hover:bg-slate-700" aria-label="Switch language to Bangla">বাংলা</button>
+        <button id="theme-toggle" type="button" class="text-sm font-bold text-orange-300 border border-orange-400 rounded-lg px-3 py-2 hover:bg-slate-700" aria-label="Switch to light theme">☀️ Light</button>
       </div>
       <!-- Navigation Section -->
-      <nav class="flex flex-wrap justify-center gap-x-6 md:gap-x-8 gap-y-2 mt-4 md:mt-0">
-        <a href="#about" class="text-slate-300 hover:text-orange-400 font-medium text-lg px-4 py-2 rounded-lg hover:bg-slate-700 transition-all duration-300 ease-in-out">About</a>
-        <a href="#vision-mission" class="text-slate-300 hover:text-orange-400 font-medium text-lg px-4 py-2 rounded-lg hover:bg-slate-700 transition-all duration-300 ease-in-out">Vision & Mission</a>
-        <a href="#events-news" class="text-slate-300 hover:text-orange-400 font-medium text-lg px-4 py-2 rounded-lg hover:bg-slate-700 transition-all duration-300 ease-in-out">Events & News</a>
-        <a href="#gallery" class="text-slate-300 hover:text-orange-400 font-medium text-lg px-4 py-2 rounded-lg hover:bg-slate-700 transition-all duration-300 ease-in-out">Gallery</a>
-        <a href="#members" class="text-slate-300 hover:text-orange-400 font-medium text-lg px-4 py-2 rounded-lg hover:bg-slate-700 transition-all duration-300 ease-in-out">Members</a>
-        <a href="#contact" class="text-slate-300 hover:text-orange-400 font-medium text-lg px-4 py-2 rounded-lg hover:bg-slate-700 transition-all duration-300 ease-in-out">Contact</a>
+      <nav id="main-nav" class="hidden md:flex w-full md:w-auto flex-col md:flex-row items-center justify-center gap-2 md:gap-3 mt-4 md:mt-0">
+        <a href="#about" class="text-slate-300 hover:text-orange-400 font-medium text-lg px-4 py-2 rounded-lg hover:bg-slate-700 transition-all duration-300 ease-in-out" data-en="About" data-bn="পরিচিতি">About</a>
+        <a href="#vision-mission" class="text-slate-300 hover:text-orange-400 font-medium text-lg px-4 py-2 rounded-lg hover:bg-slate-700 transition-all duration-300 ease-in-out" data-en="Vision & Mission" data-bn="লক্ষ্য ও উদ্দেশ্য">Vision & Mission</a>
+        <a href="#events-news" class="text-slate-300 hover:text-orange-400 font-medium text-lg px-4 py-2 rounded-lg hover:bg-slate-700 transition-all duration-300 ease-in-out" data-en="Events & News" data-bn="ইভেন্ট ও খবর">Events & News</a>
+        <a href="#fixtures" class="text-slate-300 hover:text-orange-400 font-medium text-lg px-4 py-2 rounded-lg hover:bg-slate-700 transition-all duration-300 ease-in-out" data-en="Fixtures" data-bn="ম্যাচ সূচি">Fixtures</a>
+        <a href="#gallery" class="text-slate-300 hover:text-orange-400 font-medium text-lg px-4 py-2 rounded-lg hover:bg-slate-700 transition-all duration-300 ease-in-out" data-en="Gallery" data-bn="গ্যালারি">Gallery</a>
+        <a href="#members" class="text-slate-300 hover:text-orange-400 font-medium text-lg px-4 py-2 rounded-lg hover:bg-slate-700 transition-all duration-300 ease-in-out" data-en="Members" data-bn="সদস্যবৃন্দ">Members</a>
+        <a href="#contact" class="text-slate-300 hover:text-orange-400 font-medium text-lg px-4 py-2 rounded-lg hover:bg-slate-700 transition-all duration-300 ease-in-out" data-en="Contact" data-bn="যোগাযোগ">Contact</a>
       </nav>
     </div>
   </header>
 
   <!-- Hero Section (About Our Club) - Full Screen with Animation and Logo -->
   <section id="about" class="min-h-screen flex items-center justify-center text-center px-4 py-20 pt-48 md:pt-40 relative overflow-hidden">
-    <div class="max-w-4xl mx-auto z-10 p-6 rounded-xl bg-slate-900 bg-opacity-30 backdrop-blur-sm shadow-2xl">
+    <div class="hero-content max-w-4xl mx-auto z-10 p-6 rounded-xl backdrop-blur-sm shadow-2xl">
       <!-- Club Logo re-added to Hero Section -->
-      <img src="Club-Logo.png" alt="Club Logo" class="block w-52 h-52 rounded-full border-4 border-orange-400 shadow-xl object-cover mx-auto mb-10 transform transition-transform hover:scale-105 duration-500 ease-out">
+      <div class="hero-logo-orbit">
+        <img src="Club-Logo.png" alt="Club Logo" class="block w-52 h-52 rounded-full border-4 border-orange-400 shadow-xl object-cover transform transition-transform hover:scale-105 duration-500 ease-out">
+      </div>
 
-      <h2 class="text-5xl md:text-7xl font-extrabold text-orange-400 mb-8 leading-tight drop-shadow-xl">About Our Club</h2>
-      <p class="text-xl md:text-2xl leading-relaxed text-slate-200 max-w-2xl mx-auto">
+      <p class="hero-kicker" data-en="Friends Club • Football Community" data-bn="Friends Club • ফুটবল কমিউনিটি">Friends Club • Football Community</p>
+      <h2 class="text-5xl md:text-7xl font-extrabold text-orange-400 mb-8 leading-tight drop-shadow-xl" data-en="About Our Club" data-bn="আমাদের ক্লাব সম্পর্কে">About Our Club</h2>
+      <p class="text-xl md:text-2xl leading-relaxed text-slate-200 max-w-2xl mx-auto" data-en="Friends Club is a vibrant community of passionate footballers dedicated to the beautiful game. We firmly believe in the core values of teamwork, discipline, and fair play, fostering an environment where every member can thrive. Our club regularly organizes engaging matches, competitive tournaments, and comprehensive training sessions tailored for all age groups, ensuring continuous growth and enjoyment for everyone involved. Join us to share your love for football and be part of a winning team!" data-bn="Friends Club ফুটবলের প্রতি ভালোবাসায় গড়ে ওঠা একটি প্রাণবন্ত খেলোয়াড়দের দল। আমরা দলগত কাজ, শৃঙ্খলা ও খেলোয়াড়সুলভ আচরণে বিশ্বাস করি এবং প্রত্যেক সদস্যের বিকাশের উপযোগী পরিবেশ তৈরি করি। আমাদের ক্লাবে নিয়মিত ম্যাচ, টুর্নামেন্ট ও বিভিন্ন বয়সের জন্য অনুশীলনের আয়োজন করা হয়। ফুটবলের প্রতি ভালোবাসা ভাগ করে নিতে আমাদের সঙ্গে যোগ দিন।">
         Friends Club is a vibrant community of passionate footballers dedicated to the beautiful game. We firmly believe in the core values of teamwork, discipline, and fair play, fostering an environment where every member can thrive. Our club regularly organizes engaging matches, competitive tournaments, and comprehensive training sessions tailored for all age groups, ensuring continuous growth and enjoyment for everyone involved. Join us to share your love for football and be part of a winning team!
       </p>
+    </div>
+  </section>
+
+  <section aria-label="Club facts" class="max-w-7xl mx-auto px-6 md:px-10 -mt-8 mb-12 relative z-10">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 text-center shadow-xl">
+        <p id="member-count" class="text-4xl font-extrabold text-orange-400">15</p>
+        <p class="text-slate-200 mt-2" data-en="Club Members" data-bn="ক্লাব সদস্য">Club Members</p>
+      </div>
+      <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 text-center shadow-xl">
+        <p id="captain-count" class="text-4xl font-extrabold text-orange-400">1</p>
+        <p class="text-slate-200 mt-2" data-en="Club Captain" data-bn="ক্লাব অধিনায়ক">Club Captain</p>
+      </div>
+      <div class="bg-slate-800 border border-slate-700 rounded-2xl p-6 text-center shadow-xl">
+        <p id="goalkeeper-count" class="text-4xl font-extrabold text-orange-400">2</p>
+        <p class="text-slate-200 mt-2" data-en="Goalkeepers" data-bn="গোলরক্ষক">Goalkeepers</p>
+      </div>
     </div>
   </section>
 
@@ -84,106 +590,194 @@
 
     <!-- Vision & Mission Section -->
     <section id="vision-mission" class="mb-20">
-      <h2 class="text-4xl md:text-5xl font-bold text-orange-400 mb-12 text-center drop-shadow-md">Our Vision & Mission</h2>
+      <h2 class="text-4xl md:text-5xl font-bold text-orange-400 mb-12 text-center drop-shadow-md" data-en="Our Vision & Mission" data-bn="আমাদের লক্ষ্য ও উদ্দেশ্য">Our Vision & Mission</h2>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 text-center md:text-left">
         <div class="bg-slate-900 p-8 rounded-xl shadow-xl border border-slate-700 transform transition-transform hover:scale-[1.02] duration-300 ease-out">
-          <h3 class="text-3xl font-semibold text-orange-300 mb-5">Our Vision</h3>
-          <p class="text-lg leading-relaxed text-slate-200">
+          <h3 class="text-3xl font-semibold text-orange-300 mb-5" data-en="Our Vision" data-bn="আমাদের লক্ষ্য">Our Vision</h3>
+          <p class="text-lg leading-relaxed text-slate-200" data-en="To be the leading football club in our community, inspiring a lifelong love for the sport and fostering a culture of excellence, sportsmanship, and personal growth among all our members. We envision a future where football unites people and creates lasting positive impacts." data-bn="আমাদের কমিউনিটির অন্যতম শীর্ষ ফুটবল ক্লাব হওয়া, খেলাটির প্রতি দীর্ঘস্থায়ী ভালোবাসা তৈরি করা এবং সদস্যদের মধ্যে উৎকর্ষ, ক্রীড়াসুলভ আচরণ ও ব্যক্তিগত বিকাশের চর্চা গড়ে তোলাই আমাদের লক্ষ্য।">
             To be the leading football club in our community, inspiring a lifelong love for the sport and fostering a culture of excellence, sportsmanship, and personal growth among all our members. We envision a future where football unites people and creates lasting positive impacts.
           </p>
         </div>
         <div class="bg-slate-900 p-8 rounded-xl shadow-xl border border-slate-700 transform transition-transform hover:scale-[1.02] duration-300 ease-out">
-          <h3 class="text-3xl font-semibold text-orange-300 mb-5">Our Mission</h3>
-          <p class="text-lg leading-relaxed text-slate-200">
+          <h3 class="text-3xl font-semibold text-orange-300 mb-5" data-en="Our Mission" data-bn="আমাদের উদ্দেশ্য">Our Mission</h3>
+          <p class="text-lg leading-relaxed text-slate-200" data-en="Our mission is to provide a supportive and challenging environment for footballers of all ages and skill levels. We are committed to developing talent, promoting physical fitness, and instilling values of teamwork, respect, and perseverance through structured training, competitive matches, and community engagement." data-bn="সব বয়স ও দক্ষতার ফুটবলারদের জন্য সহায়ক ও চ্যালেঞ্জিং পরিবেশ তৈরি করা আমাদের উদ্দেশ্য। পরিকল্পিত অনুশীলন, প্রতিযোগিতামূলক ম্যাচ ও কমিউনিটি কার্যক্রমের মাধ্যমে প্রতিভা বিকাশ, শারীরিক সক্ষমতা, দলগত কাজ, সম্মান ও অধ্যবসায়ের মূল্যবোধ গড়ে তুলতে আমরা প্রতিশ্রুতিবদ্ধ।">
             Our mission is to provide a supportive and challenging environment for footballers of all ages and skill levels. We are committed to developing talent, promoting physical fitness, and instilling values of teamwork, respect, and perseverance through structured training, competitive matches, and community engagement.
           </p>
         </div>
       </div>
     </section>
 
+    <section id="player-spotlight" class="mb-20">
+      <h2 class="text-4xl md:text-5xl font-bold text-orange-400 mb-10 text-center drop-shadow-md" data-en="Player Spotlight" data-bn="বিশেষ খেলোয়াড়">Player Spotlight</h2>
+      <div class="max-w-3xl mx-auto bg-slate-900 p-8 rounded-2xl border border-slate-700 shadow-xl flex flex-col sm:flex-row items-center gap-8 text-center sm:text-left">
+        <img src="member1.jpg" alt="Club captain Muktadir Hasan Saad" class="w-36 h-36 rounded-full border-4 border-orange-400 object-cover shadow-lg">
+        <div>
+          <p class="text-sm uppercase tracking-widest text-orange-300" data-en="Club Captain" data-bn="ক্লাব অধিনায়ক">Club Captain</p>
+          <h3 class="text-2xl font-bold text-white mt-2">MD. Muktadir Hasan Saad</h3>
+          <p class="text-slate-300 mt-3" data-en="Leading Friends Club with passion, teamwork and sportsmanship." data-bn="আবেগ, দলগত কাজ ও ক্রীড়াসুলভ মনোভাব নিয়ে Friends Club-কে নেতৃত্ব দিচ্ছেন।">Leading Friends Club with passion, teamwork and sportsmanship.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- Events & News Section -->
     <section id="events-news" class="mb-20">
-      <h2 class="text-4xl md:text-5xl font-bold text-orange-400 mb-12 text-center drop-shadow-md">Events & News</h2>
+      <h2 class="text-4xl md:text-5xl font-bold text-orange-400 mb-12 text-center drop-shadow-md" data-en="Events & News" data-bn="ইভেন্ট ও খবর">Events & News</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         <!-- Event/News Card 1 -->
         <div class="bg-slate-900 p-6 rounded-xl shadow-xl border border-slate-700 flex flex-col transform transition-transform hover:scale-[1.02] duration-300 ease-out">
-          <img src="https://placehold.co/400x250/334155/f97316?text=Upcoming+Match" alt="Upcoming Match" class="w-full h-52 object-cover rounded-lg mb-5 shadow-md">
-          <h3 class="text-2xl font-semibold text-orange-300 mb-3">Annual Club Tournament Announced!</h3>
-          <p class="text-slate-400 text-sm mb-4">Date: August 15, 2025 | Location: City Stadium</p>
-          <p class="text-slate-200 flex-grow">Get ready for our biggest event of the year! The annual Friends Club Tournament is just around the corner. Registrations open next week. Don't miss out!</p>
-          <a href="#" class="inline-block mt-6 text-orange-400 hover:text-orange-300 underline font-medium text-lg">Read More &rarr;</a>
+          <h3 class="text-2xl font-semibold text-orange-300 mb-3" data-en="Annual Club Tournament Announced!" data-bn="বার্ষিক ক্লাব টুর্নামেন্টের ঘোষণা!">Annual Club Tournament Announced!</h3>
+          <p class="text-slate-400 text-sm mb-4" data-en="Date: August 15, 2026 | Location: City Stadium" data-bn="তারিখ: ১৫ আগস্ট, ২০২৬ | স্থান: সিটি স্টেডিয়াম">Date: August 15, 2026 | Location: City Stadium</p>
+          <p class="text-slate-200 flex-grow" data-en="Get ready for our biggest event of the year! The annual Friends Club Tournament is just around the corner. Registrations open next week. Don't miss out!" data-bn="বছরের বড় আয়োজনের জন্য প্রস্তুত হন! Friends Club-এর বার্ষিক টুর্নামেন্ট শিগগিরই শুরু হচ্ছে। নিবন্ধন আগামী সপ্তাহে শুরু হবে।">Get ready for our biggest event of the year! The annual Friends Club Tournament is just around the corner. Registrations open next week. Don't miss out!</p>
+          <a href="#contact" class="inline-block mt-6 text-orange-400 hover:text-orange-300 underline font-medium text-lg" data-en="Register via Contact →" data-bn="যোগাযোগ করে নিবন্ধন করুন →">Register via Contact &rarr;</a>
         </div>
         <!-- Event/News Card 2 -->
         <div class="bg-slate-900 p-6 rounded-xl shadow-xl border border-slate-700 flex flex-col transform transition-transform hover:scale-[1.02] duration-300 ease-out">
-          <img src="https://placehold.co/400x250/334155/f97316?text=Training+Session" alt="Training Session" class="w-full h-52 object-cover rounded-lg mb-5 shadow-md">
-          <h3 class="text-2xl font-semibold text-orange-300 mb-3">New Training Schedule Released</h3>
-          <p class="text-slate-400 text-sm mb-4">Date: July 10, 2025 | Category: Training</p>
-          <p class="text-slate-200 flex-grow">We've updated our training schedule to accommodate more sessions and specialized drills. Check the members' portal for full details.</p>
-          <a href="#" class="inline-block mt-6 text-orange-400 hover:text-orange-300 underline font-medium text-lg">Read More &rarr;</a>
+          <h3 class="text-2xl font-semibold text-orange-300 mb-3" data-en="New Training Schedule Released" data-bn="নতুন অনুশীলনের সময়সূচি প্রকাশিত">New Training Schedule Released</h3>
+          <p class="text-slate-400 text-sm mb-4" data-en="Date: July 10, 2026 | Category: Training" data-bn="তারিখ: ১০ জুলাই, ২০২৬ | বিভাগ: অনুশীলন">Date: July 10, 2026 | Category: Training</p>
+          <p class="text-slate-200 flex-grow" data-en="We've updated our training schedule to accommodate more sessions and specialized drills. Check the members' portal for full details." data-bn="আরও সেশন ও বিশেষ অনুশীলন যুক্ত করে সময়সূচি হালনাগাদ করা হয়েছে। বিস্তারিত জানতে সদস্যদের পোর্টাল দেখুন।">We've updated our training schedule to accommodate more sessions and specialized drills. Check the members' portal for full details.</p>
+          <a href="#members" class="inline-block mt-6 text-orange-400 hover:text-orange-300 underline font-medium text-lg" data-en="Meet the Team →" data-bn="দলের সঙ্গে পরিচিত হন →">Meet the Team &rarr;</a>
         </div>
         <!-- Event/News Card 3 -->
         <div class="bg-slate-900 p-6 rounded-xl shadow-xl border border-slate-700 flex flex-col transform transition-transform hover:scale-[1.02] duration-300 ease-out">
-          <img src="https://placehold.co/400x250/334155/f97316?text=Community+Outreach" alt="Community Outreach" class="w-full h-52 object-cover rounded-lg mb-5 shadow-md">
-          <h3 class="text-2xl font-semibold text-orange-300 mb-3">Community Outreach Program Success</h3>
-          <p class="text-slate-400 text-sm mb-4">Date: June 28, 2025 | Category: Community</p>
-          <p class="text-slate-200 flex-grow">Our recent community outreach program was a huge success, introducing football to over 100 local children. Thank you to all volunteers!</p>
-          <a href="#" class="inline-block mt-6 text-orange-400 hover:text-orange-300 underline font-medium text-lg">Read More &rarr;</a>
+          <h3 class="text-2xl font-semibold text-orange-300 mb-3" data-en="Community Outreach Program Success" data-bn="কমিউনিটি কার্যক্রম সফলভাবে সম্পন্ন">Community Outreach Program Success</h3>
+          <p class="text-slate-400 text-sm mb-4" data-en="Date: June 28, 2026 | Category: Community" data-bn="তারিখ: ২৮ জুন, ২০২৬ | বিভাগ: কমিউনিটি">Date: June 28, 2026 | Category: Community</p>
+          <p class="text-slate-200 flex-grow" data-en="Our recent community outreach program was a huge success, introducing football to over 100 local children. Thank you to all volunteers!" data-bn="আমাদের সাম্প্রতিক কমিউনিটি কার্যক্রম সফল হয়েছে; এতে ১০০-এর বেশি স্থানীয় শিশু ফুটবলের সঙ্গে পরিচিত হয়েছে। সকল স্বেচ্ছাসেবককে ধন্যবাদ!">Our recent community outreach program was a huge success, introducing football to over 100 local children. Thank you to all volunteers!</p>
+          <a href="#gallery" class="inline-block mt-6 text-orange-400 hover:text-orange-300 underline font-medium text-lg" data-en="View Gallery →" data-bn="গ্যালারি দেখুন →">View Gallery &rarr;</a>
         </div>
+      </div>
+    </section>
+
+    <!-- Fixtures & Results Section -->
+    <section id="fixtures" class="mb-20">
+      <h2 class="text-4xl md:text-5xl font-bold text-orange-400 mb-12 text-center drop-shadow-md" data-en="Fixtures & Results" data-bn="ম্যাচ সূচি ও ফলাফল">Fixtures &amp; Results</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="bg-slate-900 p-6 rounded-xl border border-slate-700 text-center">
+          <span class="text-sm text-slate-400" data-en="Upcoming Match" data-bn="আসন্ন ম্যাচ">Upcoming Match</span>
+          <p class="text-xl font-bold text-white mt-3">Friends Club vs Local XI</p>
+          <p class="text-orange-300 mt-2" data-en="December 05, 2026 | 4:00 PM" data-bn="৫ ডিসেম্বর, ২০২৬ | বিকেল ৪টা">December 05, 2026 | 4:00 PM</p>
+        </div>
+        <div class="bg-slate-900 p-6 rounded-xl border border-slate-700 text-center">
+          <span class="text-sm text-slate-400" data-en="Next Training" data-bn="পরবর্তী অনুশীলন">Next Training</span>
+          <p class="text-xl font-bold text-white mt-3" data-en="Club Training Session" data-bn="ক্লাব অনুশীলন সেশন">Club Training Session</p>
+          <p class="text-orange-300 mt-2" data-en="Every Friday | 5:00 PM" data-bn="প্রতি শুক্রবার | বিকেল ৫টা">Every Friday | 5:00 PM</p>
+        </div>
+        <div class="bg-slate-900 p-6 rounded-xl border border-slate-700 text-center">
+          <span class="text-sm text-slate-400" data-en="Tournament" data-bn="টুর্নামেন্ট">Tournament</span>
+          <p class="text-xl font-bold text-white mt-3" data-en="Annual Club Cup" data-bn="বার্ষিক ক্লাব কাপ">Annual Club Cup</p>
+          <p class="text-orange-300 mt-2" data-en="Registration Open" data-bn="নিবন্ধন চলছে">Registration Open</p>
+        </div>
+      </div>
+      <div class="overflow-x-auto rounded-xl border border-slate-700">
+        <table class="w-full text-left bg-slate-900">
+          <thead class="bg-slate-950 text-orange-300">
+            <tr>
+              <th class="p-4" data-en="Date" data-bn="তারিখ">Date</th>
+              <th class="p-4" data-en="Match" data-bn="ম্যাচ">Match</th>
+              <th class="p-4" data-en="Status" data-bn="অবস্থা">Status</th>
+              <th class="p-4" data-en="Venue" data-bn="ভেন্যু">Venue</th>
+            </tr>
+          </thead>
+          <tbody class="text-slate-200">
+            <tr class="border-t border-slate-700">
+              <td class="p-4" data-en="Nov 28, 2026" data-bn="২৮ নভেম্বর, ২০২৬">Nov 28, 2026</td>
+              <td class="p-4">Friends Club vs Local XI</td>
+              <td class="p-4 text-yellow-300" data-en="To be updated" data-bn="হালনাগাদ করা হবে">To be updated</td>
+              <td class="p-4" data-en="City Stadium" data-bn="সিটি স্টেডিয়াম">City Stadium</td>
+            </tr>
+            <tr class="border-t border-slate-700">
+              <td class="p-4" data-en="Dec 05, 2026" data-bn="৫ ডিসেম্বর, ২০২৬">Dec 05, 2026</td>
+              <td class="p-4">Friends Club vs District Team</td>
+              <td class="p-4 text-green-300" data-en="Scheduled" data-bn="নির্ধারিত">Scheduled</td>
+              <td class="p-4" data-en="Club Ground" data-bn="ক্লাব মাঠ">Club Ground</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mt-8 bg-slate-900 p-6 rounded-xl border border-orange-500 text-center">
+        <p class="text-orange-300 font-semibold" data-en="Countdown to the next scheduled match" data-bn="পরবর্তী নির্ধারিত ম্যাচ শুরু হতে বাকি">Countdown to the next scheduled match</p>
+        <div id="match-countdown" class="mt-3 text-2xl md:text-3xl font-extrabold text-white" role="timer" aria-live="polite">Loading countdown…</div>
       </div>
     </section>
 
     <!-- Gallery Section -->
     <section id="gallery" class="mb-20">
-      <h2 class="text-4xl md:text-5xl font-bold text-orange-400 mb-12 text-center drop-shadow-md">Our Gallery</h2>
+      <h2 class="text-4xl md:text-5xl font-bold text-orange-400 mb-12 text-center drop-shadow-md" data-en="Our Gallery" data-bn="আমাদের গ্যালারি">Our Gallery</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <div class="relative group rounded-xl overflow-hidden shadow-xl border border-slate-700 transform transition-transform hover:scale-[1.02] duration-300 ease-out">
-          <img src="https://placehold.co/600x400/334155/f97316?text=Team+Celebration" alt="Team Celebration" class="w-full h-64 object-cover transform transition-transform duration-500 group-hover:scale-110">
+          <img src="member1.jpg" alt="Friends Club team member" data-lightbox class="w-full h-64 object-cover object-top cursor-zoom-in transform transition-transform duration-500 group-hover:scale-110">
           <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-            <p class="text-white text-xl font-semibold">Team Celebration</p>
+            <p class="text-white text-xl font-semibold" data-en="Team Celebration" data-bn="দলের উদযাপন">Team Celebration</p>
           </div>
         </div>
         <div class="relative group rounded-xl overflow-hidden shadow-xl border border-slate-700 transform transition-transform hover:scale-[1.02] duration-300 ease-out">
-          <img src="https://placehold.co/600x400/334155/f97316?text=Training+Session" alt="Training Session" class="w-full h-64 object-cover transform transition-transform duration-500 group-hover:scale-110">
+          <img src="member2.jpg" alt="Friends Club training" data-lightbox class="w-full h-64 object-cover object-top cursor-zoom-in transform transition-transform duration-500 group-hover:scale-110">
           <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-            <p class="text-white text-xl font-semibold">Intense Training</p>
+            <p class="text-white text-xl font-semibold" data-en="Intense Training" data-bn="নিবিড় অনুশীলন">Intense Training</p>
           </div>
         </div>
         <div class="relative group rounded-xl overflow-hidden shadow-xl border border-slate-700 transform transition-transform hover:scale-[1.02] duration-300 ease-out">
-          <img src="https://placehold.co/600x400/334155/f97316?text=Match+Day" alt="Match Day Action" class="w-full h-64 object-cover transform transition-transform duration-500 group-hover:scale-110">
+          <img src="member3.jpg" alt="Friends Club match day" data-lightbox class="w-full h-64 object-cover object-top cursor-zoom-in transform transition-transform duration-500 group-hover:scale-110">
           <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-            <p class="text-white text-xl font-semibold">Match Day Action</p>
+            <p class="text-white text-xl font-semibold" data-en="Match Day Action" data-bn="ম্যাচের দিনের মুহূর্ত">Match Day Action</p>
           </div>
         </div>
         <div class="relative group rounded-xl overflow-hidden shadow-xl border border-slate-700 transform transition-transform hover:scale-[1.02] duration-300 ease-out">
-          <img src="https://placehold.co/600x400/334155/f97316?text=Community+Event" alt="Community Event" class="w-full h-64 object-cover transform transition-transform duration-500 group-hover:scale-110">
+          <img src="member6.jpg" alt="Friends Club community event" data-lightbox class="w-full h-64 object-cover object-top cursor-zoom-in transform transition-transform duration-500 group-hover:scale-110">
           <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-            <p class="text-white text-xl font-semibold">Community Engagement</p>
+            <p class="text-white text-xl font-semibold" data-en="Community Engagement" data-bn="কমিউনিটি কার্যক্রম">Community Engagement</p>
           </div>
         </div>
         <div class="relative group rounded-xl overflow-hidden shadow-xl border border-slate-700 transform transition-transform hover:scale-[1.02] duration-300 ease-out">
-          <img src="https://placehold.co/600x400/334155/f97316?text=Youth+Program" alt="Youth Program" class="w-full h-64 object-cover transform transition-transform duration-500 group-hover:scale-110">
+          <img src="member14.jpg" alt="Friends Club youth program" data-lightbox class="w-full h-64 object-cover object-top cursor-zoom-in transform transition-transform duration-500 group-hover:scale-110">
           <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-            <p class="text-white text-xl font-semibold">Youth Development</p>
+            <p class="text-white text-xl font-semibold" data-en="Youth Development" data-bn="যুব উন্নয়ন">Youth Development</p>
           </div>
         </div>
         <div class="relative group rounded-xl overflow-hidden shadow-xl border border-slate-700 transform transition-transform hover:scale-[1.02] duration-300 ease-out">
-          <img src="https://placehold.co/600x400/334155/f97316?text=Victory+Moment" alt="Victory Moment" class="w-full h-64 object-cover transform transition-transform duration-500 group-hover:scale-110">
+          <img src="member15.jpg" alt="Friends Club victory moment" data-lightbox class="w-full h-64 object-cover object-top cursor-zoom-in transform transition-transform duration-500 group-hover:scale-110">
           <div class="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-            <p class="text-white text-xl font-semibold">Moment of Victory</p>
+            <p class="text-white text-xl font-semibold" data-en="Moment of Victory" data-bn="জয়ের মুহূর্ত">Moment of Victory</p>
           </div>
         </div>
       </div>
     </section>
 
+    <section id="sponsors" class="mb-20">
+      <h2 class="text-4xl md:text-5xl font-bold text-orange-400 mb-8 text-center drop-shadow-md" data-en="Partners & Sponsors" data-bn="পার্টনার ও স্পন্সর">Partners &amp; Sponsors</h2>
+      <div class="max-w-3xl mx-auto bg-slate-900 p-8 rounded-2xl border border-slate-700 text-center shadow-xl">
+        <p class="text-slate-200 text-lg" data-en="Support local football and help our players grow. Interested in partnering with Friends Club?" data-bn="স্থানীয় ফুটবলকে এগিয়ে নিতে এবং খেলোয়াড়দের বিকাশে সহায়তা করুন। Friends Club-এর সঙ্গে পার্টনার হতে আগ্রহী?">Support local football and help our players grow. Interested in partnering with Friends Club?</p>
+        <a href="mailto:friendsclubgfn@gmail.com?subject=Friends%20Club%20Sponsorship" class="inline-block mt-6 bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-bold transition-colors" data-en="Become a Sponsor" data-bn="স্পন্সর হতে যোগাযোগ করুন">Become a Sponsor</a>
+      </div>
+    </section>
+
     <!-- Club Members Section -->
     <section id="members" class="mb-20">
-      <h2 class="text-4xl md:text-5xl font-bold text-orange-400 mb-12 text-center drop-shadow-md">Club Members</h2>
+      <h2 class="text-4xl md:text-5xl font-bold text-orange-400 mb-12 text-center drop-shadow-md" data-en="Club Members" data-bn="ক্লাব সদস্যবৃন্দ">Club Members</h2>
+      <div id="member-filters" class="max-w-4xl">
+        <div>
+          <label for="member-search" class="block text-slate-200 text-sm font-semibold mb-2" data-en="Search by name or position" data-bn="নাম বা পজিশন দিয়ে খুঁজুন">Search by name or position</label>
+          <input id="member-search" type="search" autocomplete="off" placeholder="Type a player name..." data-placeholder-en="Type a player name..." data-placeholder-bn="খেলোয়াড়ের নাম লিখুন...">
+        </div>
+        <div>
+          <label for="position-filter" class="block text-slate-200 text-sm font-semibold mb-2" data-en="Filter by position" data-bn="পজিশন অনুযায়ী বাছাই">Filter by position</label>
+          <select id="position-filter">
+            <option value="all" data-en="All positions" data-bn="সব পজিশন">All positions</option>
+            <option value="forward" data-en="Forward" data-bn="ফরোয়ার্ড">Forward</option>
+            <option value="midfield" data-en="Midfield" data-bn="মিডফিল্ড">Midfield</option>
+            <option value="defense" data-en="Defense" data-bn="ডিফেন্স">Defense</option>
+            <option value="goalkeeper" data-en="Goalkeeper" data-bn="গোলরক্ষক">Goalkeeper</option>
+            <option value="captain" data-en="Captain" data-bn="অধিনায়ক">Captain</option>
+          </select>
+        </div>
+        <p id="member-result-count" class="sm:col-span-2" role="status" aria-live="polite"></p>
+      </div>
+      <p id="member-empty" class="hidden text-center py-8" data-en="No players match your search." data-bn="আপনার অনুসন্ধানে কোনো খেলোয়াড় পাওয়া যায়নি।">No players match your search.</p>
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8">
         <!-- Member Card 1 -->
         <div class="bg-slate-900 p-6 rounded-xl shadow-xl border border-slate-700 flex flex-col items-center transform transition-transform hover:scale-[1.02] duration-300 ease-out">
           <img src="member1.jpg" alt="Captain" class="w-28 h-28 rounded-full border-3 border-orange-400 mb-5 object-cover shadow-lg">
           <strong class="text-lg font-semibold text-white text-center">MD.Muktadir Hasan Saad</strong>
-          <div class="text-orange-300 text-base mt-1">Captain</div>
+          <div class="text-orange-300 text-base mt-1" data-en="Captain" data-bn="অধিনায়ক">Captain</div>
         </div>
         <!-- Member Card 2 -->
         <div class="bg-slate-900 p-6 rounded-xl shadow-xl border border-slate-700 flex flex-col items-center transform transition-transform hover:scale-[1.02] duration-300 ease-out">
@@ -261,33 +855,321 @@
         <div class="bg-slate-900 p-6 rounded-xl shadow-xl border border-slate-700 flex flex-col items-center transform transition-transform hover:scale-[1.02] duration-300 ease-out">
           <img src="member14.jpg" alt="Goalkeeper" class="w-28 h-28 rounded-full border-3 border-orange-400 mb-5 object-cover shadow-lg">
           <strong class="text-lg font-semibold text-white text-center">Samdman Shams Swadin</strong>
-          <div class="text-orange-300 text-base mt-1">Goalkeeper</div>
+          <div class="text-orange-300 text-base mt-1" data-en="Goalkeeper" data-bn="গোলরক্ষক">Goalkeeper</div>
         </div>
         <!-- Member Card 15 -->
         <div class="bg-slate-900 p-6 rounded-xl shadow-xl border border-slate-700 flex flex-col items-center transform transition-transform hover:scale-[1.02] duration-300 ease-out">
           <img src="member15.jpg" alt="Goalkeeper" class="w-28 h-28 rounded-full border-3 border-orange-400 mb-5 object-cover shadow-lg">
           <strong class="text-lg font-semibold text-white text-center">S.M.Alfe Shah</strong>
-          <div class="text-orange-300 text-base mt-1">Goalkeeper</div>
+          <div class="text-orange-300 text-base mt-1" data-en="Goalkeeper" data-bn="গোলরক্ষক">Goalkeeper</div>
         </div>
       </div>
     </section>
 
+    <section id="join" class="mb-20">
+      <h2 class="text-4xl md:text-5xl font-bold text-orange-400 mb-8 text-center drop-shadow-md" data-en="Join Friends Club" data-bn="Friends Club-এ যোগ দিন">Join Friends Club</h2>
+      <form id="join-form" class="max-w-2xl mx-auto bg-slate-900 p-8 rounded-2xl border border-slate-700 shadow-xl">
+        <label for="join-name" class="block text-slate-200 mb-2" data-en="Your name" data-bn="আপনার নাম">Your name</label>
+        <input id="join-name" name="name" type="text" required autocomplete="name" class="w-full mb-5 rounded-lg bg-slate-800 border border-slate-600 px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-orange-400">
+        <label for="join-email" class="block text-slate-200 mb-2" data-en="Email address" data-bn="ইমেইল ঠিকানা">Email address</label>
+        <input id="join-email" name="email" type="email" required autocomplete="email" class="w-full mb-5 rounded-lg bg-slate-800 border border-slate-600 px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-orange-400">
+        <label for="join-message" class="block text-slate-200 mb-2" data-en="Tell us about yourself" data-bn="আপনার সম্পর্কে লিখুন">Tell us about yourself</label>
+        <textarea id="join-message" name="message" rows="4" required class="w-full mb-4 rounded-lg bg-slate-800 border border-slate-600 px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-orange-400"></textarea>
+        <p class="text-sm text-slate-400 mb-5" data-en="This form opens your email app; it does not submit data to a server." data-bn="এই ফর্মটি আপনার ইমেইল অ্যাপ খুলবে; কোনো সার্ভারে তথ্য পাঠানো হয় না।">This form opens your email app; it does not submit data to a server.</p>
+        <button type="submit" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-bold transition-colors" data-en="Apply to Join" data-bn="যোগদানের আবেদন">Apply to Join</button>
+      </form>
+    </section>
+
     <!-- Contact Section -->
     <section id="contact" class="mt-12">
-      <h2 class="text-4xl md:text-5xl font-bold text-orange-400 mb-12 text-center drop-shadow-md">Contact Us</h2>
+      <h2 class="text-4xl md:text-5xl font-bold text-orange-400 mb-12 text-center drop-shadow-md" data-en="Contact Us" data-bn="যোগাযোগ করুন">Contact Us</h2>
       <div class="text-xl leading-relaxed text-slate-200 text-center max-w-2xl mx-auto bg-slate-900 p-8 rounded-xl shadow-xl border border-slate-700">
-        <p class="mb-4">Email: <a href="mailto:friendsclubgfn@gmail.com" class="text-orange-300 hover:text-orange-200 underline transition-colors duration-200 font-medium">friendsclubgfn@gmail.com</a></p>
-        <p class="mb-4">Facebook: <a href="https://www.facebook.com/share/1BmqRWihHK/" target="_blank" class="text-orange-300 hover:text-orange-200 underline transition-colors duration-200 font-medium">www.facebook.com/share/1BmqRWihHK/</a></p>
-        <p>Mobile: <a href="tel:01734488379" class="text-orange-300 hover:text-orange-200 underline transition-colors duration-200 font-medium">01734488379</a></p>
+        <p class="mb-4"><span data-en="Email:" data-bn="ইমেইল:">Email:</span> <a href="mailto:friendsclubgfn@gmail.com" class="text-orange-300 hover:text-orange-200 underline transition-colors duration-200 font-medium">friendsclubgfn@gmail.com</a></p>
+        <p class="mb-4"><span data-en="Facebook:" data-bn="ফেসবুক:">Facebook:</span> <a href="https://www.facebook.com/share/1BmqRWihHK/" target="_blank" rel="noopener noreferrer" class="break-all text-orange-300 hover:text-orange-200 underline transition-colors duration-200 font-medium">www.facebook.com/share/1BmqRWihHK/</a></p>
+        <p><span data-en="Mobile:" data-bn="মোবাইল:">Mobile:</span> <a href="tel:01734488379" class="text-orange-300 hover:text-orange-200 underline transition-colors duration-200 font-medium">01734488379</a></p>
+        <a href="https://wa.me/8801734488379?text=Hello%20Friends%20Club" target="_blank" rel="noopener" class="inline-block mt-6 bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-bold transition-colors">
+          <span data-en="Chat on WhatsApp" data-bn="WhatsApp-এ যোগাযোগ">Chat on WhatsApp</span>
+        </a>
       </div>
     </section>
 
   </main>
 
+  <dialog id="gallery-lightbox" class="max-w-5xl w-[92vw] rounded-xl bg-slate-900 p-3 border border-slate-600">
+    <div class="flex justify-end">
+      <button id="lightbox-close" type="button" class="text-white text-3xl leading-none px-3 py-1" aria-label="Close image">&times;</button>
+    </div>
+    <img id="lightbox-image" src="" alt="" class="max-h-[78vh] w-full object-contain rounded-lg">
+    <p id="lightbox-caption" class="text-center text-white py-3"></p>
+  </dialog>
+
   <!-- Footer Section -->
   <footer class="text-center py-8 bg-slate-900 bg-opacity-90 text-slate-400 text-sm mt-16 shadow-inner border-t border-slate-700">
-    &copy; 2018 Friends Club. All rights reserved.
+    <span data-en="© 2018-2026 Friends Club. All rights reserved." data-bn="© ২০১৮-২০২৬ Friends Club। সর্বস্বত্ব সংরক্ষিত।">© 2018-2026 Friends Club. All rights reserved.</span>
   </footer>
+
+  <a id="floating-whatsapp" href="https://wa.me/8801734488379?text=Hello%20Friends%20Club" target="_blank" rel="noopener" aria-label="Chat with Friends Club on WhatsApp" class="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-green-500 text-3xl text-white shadow-2xl hover:bg-green-600 transition-colors">
+    &#9993;
+  </a>
+
+  <button id="back-to-top" type="button" aria-label="Back to top" aria-hidden="true" tabindex="-1" class="fixed bottom-24 right-5 z-50 grid h-12 w-12 place-items-center rounded-full border border-cyan-300/50 bg-slate-950/90 text-2xl font-bold text-cyan-300 shadow-xl backdrop-blur transition-all duration-300 opacity-0 invisible pointer-events-none hover:bg-cyan-900/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-400">
+    ↑
+  </button>
+
+  <script>
+    const menuButton = document.getElementById('menu-button');
+    const mainNav = document.getElementById('main-nav');
+    const languageButton = document.getElementById('language-toggle');
+    const themeButton = document.getElementById('theme-toggle');
+    const backToTopButton = document.getElementById('back-to-top');
+    const progressBar = document.getElementById('page-progress');
+    const countdown = document.getElementById('match-countdown');
+    const memberSearch = document.getElementById('member-search');
+    const positionFilter = document.getElementById('position-filter');
+    const memberCards = Array.from(document.querySelectorAll('#members .grid > div'));
+    const nextMatchDate = new Date('2026-12-05T16:00:00+06:00');
+    let currentLanguage = 'en';
+
+    function updateControlLabels() {
+      const menuOpen = menuButton.getAttribute('aria-expanded') === 'true';
+      menuButton.setAttribute(
+        'aria-label',
+        currentLanguage === 'bn'
+          ? (menuOpen ? 'মেনু বন্ধ করুন' : 'মেনু খুলুন')
+          : (menuOpen ? 'Close menu' : 'Open menu')
+      );
+      themeButton.textContent = currentLanguage === 'bn'
+        ? (document.body.classList.contains('light-theme') ? '🌙 ডার্ক' : '☀️ লাইট')
+        : (document.body.classList.contains('light-theme') ? '🌙 Dark' : '☀️ Light');
+      themeButton.setAttribute(
+        'aria-label',
+        currentLanguage === 'bn'
+          ? (document.body.classList.contains('light-theme') ? 'ডার্ক থিম চালু করুন' : 'লাইট থিম চালু করুন')
+          : (document.body.classList.contains('light-theme') ? 'Switch to dark theme' : 'Switch to light theme')
+      );
+      document.getElementById('lightbox-close').setAttribute(
+        'aria-label',
+        currentLanguage === 'bn' ? 'ছবি বন্ধ করুন' : 'Close image'
+      );
+      document.getElementById('floating-whatsapp').setAttribute(
+        'aria-label',
+        currentLanguage === 'bn' ? 'WhatsApp-এ Friends Club-কে বার্তা পাঠান' : 'Chat with Friends Club on WhatsApp'
+      );
+      backToTopButton.setAttribute(
+        'aria-label',
+        currentLanguage === 'bn' ? 'উপরে ফিরে যান' : 'Back to top'
+      );
+      progressBar.setAttribute(
+        'aria-label',
+        currentLanguage === 'bn' ? 'পৃষ্ঠা পড়ার অগ্রগতি' : 'Page reading progress'
+      );
+    }
+
+    menuButton.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('hidden') === false;
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.innerHTML = isOpen ? '&times;' : '&#9776;';
+      updateControlLabels();
+    });
+
+    mainNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth < 768) {
+          mainNav.classList.add('hidden');
+          menuButton.setAttribute('aria-expanded', 'false');
+          menuButton.innerHTML = '&#9776;';
+          updateControlLabels();
+        }
+      });
+    });
+
+    document.getElementById('member-count').textContent = memberCards.length;
+    document.getElementById('captain-count').textContent =
+      document.querySelectorAll('#members .grid > div [data-en="Captain"]').length;
+    document.getElementById('goalkeeper-count').textContent =
+      document.querySelectorAll('#members .grid > div [data-en="Goalkeeper"]').length;
+
+    function getPositionCategory(role) {
+      if (role === 'Captain') return 'captain';
+      if (role === 'Goalkeeper') return 'goalkeeper';
+      if (role === 'CF') return 'forward';
+      if (['RMF', 'CMF', 'DMF'].includes(role)) return 'midfield';
+      if (['CB', 'RB', 'LB'].includes(role)) return 'defense';
+      return 'other';
+    }
+
+    function filterMembers() {
+      const query = memberSearch.value.trim().toLocaleLowerCase();
+      const selectedPosition = positionFilter.value;
+      let visibleCount = 0;
+
+      memberCards.forEach((card) => {
+        const name = card.querySelector('strong').textContent.toLocaleLowerCase();
+        const roleElement = card.querySelector('.text-orange-300.text-base');
+        const role = roleElement.dataset.en || roleElement.textContent.trim();
+        const matchesQuery = `${name} ${role.toLocaleLowerCase()}`.includes(query);
+        const matchesPosition =
+          selectedPosition === 'all' || getPositionCategory(role) === selectedPosition;
+        const isVisible = matchesQuery && matchesPosition;
+
+        card.hidden = !isVisible;
+        if (isVisible) visibleCount += 1;
+      });
+
+      const number = new Intl.NumberFormat(currentLanguage === 'bn' ? 'bn-BD' : 'en').format(visibleCount);
+      const total = new Intl.NumberFormat(currentLanguage === 'bn' ? 'bn-BD' : 'en').format(memberCards.length);
+      document.getElementById('member-result-count').textContent = currentLanguage === 'bn'
+        ? `${total}-এর মধ্যে ${number} জন সদস্য দেখানো হচ্ছে`
+        : `Showing ${number} of ${total} members`;
+      document.getElementById('member-empty').classList.toggle('hidden', visibleCount !== 0);
+    }
+
+    memberSearch.addEventListener('input', filterMembers);
+    positionFilter.addEventListener('change', filterMembers);
+    filterMembers();
+
+    function updateScrollIndicators() {
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollableHeight > 0
+        ? Math.min(1, Math.max(0, window.scrollY / scrollableHeight))
+        : 0;
+
+      progressBar.style.transform = `scaleX(${progress})`;
+      progressBar.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
+
+      const showBackToTop = window.scrollY > 500;
+      backToTopButton.classList.toggle('opacity-0', !showBackToTop);
+      backToTopButton.classList.toggle('opacity-100', showBackToTop);
+      backToTopButton.classList.toggle('invisible', !showBackToTop);
+      backToTopButton.classList.toggle('visible', showBackToTop);
+      backToTopButton.classList.toggle('pointer-events-none', !showBackToTop);
+      backToTopButton.classList.toggle('pointer-events-auto', showBackToTop);
+      backToTopButton.setAttribute('aria-hidden', String(!showBackToTop));
+      backToTopButton.tabIndex = showBackToTop ? 0 : -1;
+    }
+
+    let scrollUpdatePending = false;
+    window.addEventListener('scroll', () => {
+      if (scrollUpdatePending) return;
+      scrollUpdatePending = true;
+      window.requestAnimationFrame(() => {
+        updateScrollIndicators();
+        scrollUpdatePending = false;
+      });
+    }, { passive: true });
+    window.addEventListener('resize', updateScrollIndicators);
+    updateScrollIndicators();
+
+    backToTopButton.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+      });
+    });
+
+    function updateCountdown() {
+      const remaining = nextMatchDate.getTime() - Date.now();
+      if (remaining <= 0) {
+        countdown.textContent = currentLanguage === 'bn' ? 'ম্যাচের সময় এসে গেছে' : 'Match time reached';
+        return;
+      }
+
+      const day = 24 * 60 * 60 * 1000;
+      const hour = 60 * 60 * 1000;
+      const minute = 60 * 1000;
+      const values = [
+        Math.floor(remaining / day),
+        Math.floor((remaining % day) / hour),
+        Math.floor((remaining % hour) / minute),
+        Math.floor((remaining % minute) / 1000)
+      ];
+
+      if (currentLanguage === 'bn') {
+        const format = (value) => new Intl.NumberFormat('bn-BD').format(value);
+        countdown.textContent = `${format(values[0])} দিন ${format(values[1])} ঘণ্টা ${format(values[2])} মিনিট ${format(values[3])} সেকেন্ড`;
+      } else {
+        countdown.textContent = `${values[0]}d ${values[1]}h ${values[2]}m ${values[3]}s`;
+      }
+    }
+
+    function setLanguage(language) {
+      currentLanguage = language;
+      document.documentElement.lang = language;
+      document.querySelectorAll('[data-en][data-bn]').forEach((element) => {
+        element.textContent = element.dataset[language];
+      });
+      languageButton.textContent = language === 'en' ? 'বাংলা' : 'English';
+      languageButton.setAttribute(
+        'aria-label',
+        language === 'en' ? 'Switch language to Bangla' : 'Switch language to English'
+      );
+      memberSearch.placeholder = memberSearch.dataset[language === 'en' ? 'placeholderEn' : 'placeholderBn'];
+      filterMembers();
+      updateControlLabels();
+      updateCountdown();
+    }
+
+    languageButton.addEventListener('click', () => {
+      setLanguage(currentLanguage === 'en' ? 'bn' : 'en');
+    });
+
+    themeButton.addEventListener('click', () => {
+      document.body.classList.toggle('light-theme');
+      updateControlLabels();
+    });
+
+    updateCountdown();
+    window.setInterval(updateCountdown, 1000);
+
+    const lightbox = document.getElementById('gallery-lightbox');
+    const lightboxImage = document.getElementById('lightbox-image');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+    let activeGalleryImage = null;
+
+    document.querySelectorAll('[data-lightbox]').forEach((image) => {
+      image.tabIndex = 0;
+      image.setAttribute('role', 'button');
+      image.setAttribute('aria-haspopup', 'dialog');
+
+      const openLightbox = () => {
+        activeGalleryImage = image;
+        const caption = image.closest('.group').querySelector('p');
+        lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
+        lightboxCaption.dataset.en = caption.dataset.en;
+        lightboxCaption.dataset.bn = caption.dataset.bn;
+        lightboxCaption.textContent = caption.dataset[currentLanguage];
+        lightbox.showModal();
+      };
+
+      image.addEventListener('click', openLightbox);
+      image.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openLightbox();
+        }
+      });
+    });
+
+    document.getElementById('lightbox-close').addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
+    lightbox.addEventListener('close', () => {
+      lightboxImage.src = '';
+      if (activeGalleryImage) activeGalleryImage.focus();
+    });
+
+    document.getElementById('join-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = document.getElementById('join-name').value.trim();
+      const email = document.getElementById('join-email').value.trim();
+      const message = document.getElementById('join-message').value.trim();
+      const subject = encodeURIComponent('Friends Club Membership Application');
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+      window.location.href = `mailto:friendsclubgfn@gmail.com?subject=${subject}&body=${body}`;
+    });
+  </script>
 
 </body>
 </html>
